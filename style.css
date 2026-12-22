@@ -351,15 +351,16 @@ html[data-theme="dark"] input[type="date"] { color-scheme: dark; }
 .grid-card { margin-top: 18px; }
 .pl-grid-wrap { margin-top: 14px; overflow-x: hidden; }
 .pl-axis { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: end; margin-bottom: 4px; }
-.pl-axis-cells { display: grid; grid-template-columns: repeat(8, 1fr); font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 700; }
-.pl-axis-cells span { text-align: left; padding-left: 2px; white-space: nowrap; }
-.pl-axis-cells span:last-child { text-align: right; padding-left: 0; padding-right: 0; }
+.pl-axis-cells { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 700; }
+.pl-axis-cells span { text-align: left; white-space: nowrap; }
+.pl-axis-cells span:last-child { text-align: right; }
 .pl-grid { display: flex; flex-direction: column; gap: 5px; }
 .pl-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 0; }
 .pl-row-label { font-size: 12px; font-weight: 800; color: var(--ink); padding-right: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pl-row.is-ref .pl-row-label { color: var(--accent-strong); }
 .pl-cells { display: grid; grid-template-columns: repeat(96, minmax(0, 1fr)); height: 20px; border-radius: 6px; overflow: hidden; background: var(--line); }
 .pl-cell { display: block; width: 100%; height: 100%; border: 0; padding: 0; margin: 0; min-width: 0; background: var(--line); cursor: pointer; }
+.pl-axis-label { min-width: 0; }
 .pl-cell.c-ok { background: #10b981; }
 .pl-cell.c-awake { background: #fbbf24; }
 .pl-cell.c-night { background: #334155; }

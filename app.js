@@ -1002,7 +1002,7 @@
 
     // axis
     var axisHTML = '<div class="pl-axis-label"></div><div class="pl-axis-cells">' +
-      '<span>00:00</span><span>03:00</span><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span>' +
+      '<span>00:00</span><span>03:00</span><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span><span>24:00</span>' +
       '</div>';
     $('pl-axis').innerHTML = axisHTML;
 
@@ -1013,7 +1013,7 @@
       var cells = '';
       for (var si = 0; si < 96; si++) {
         var cls = 'pl-cell c-' + grid[gi][si] + ((si % 4 === 0) ? ' hr' : '') + (si === slot ? ' is-now' : '');
-        cells += '<button type="button" class="' + cls + '" data-slot="' + si + '" tabindex="-1" aria-hidden="true"></button>';
+        cells += '<span class="' + cls + '" data-slot="' + si + '" aria-hidden="true"></span>';
       }
       gridHTML += '<div class="pl-row' + (p.cities[gi] === p.ref ? ' is-ref' : '') + '">' +
         '<div class="pl-row-label">' + esc(cityName(gcity)) + '</div>' +
@@ -1106,7 +1106,7 @@
   function skippedHolidaysList(list) {
     if (!list.length) { return t('bdDetailNoHoliday'); }
     return tpl('bdDetailSkipped', {
-      list: list.map(function (x) { return fmtDateShort(x.p, state.lang) + ' ' + holidayName(x.h); }).join(', ')
+      list: list.map(function (x) { return fmtDateShort(x.p, state.lang) + ' ' + holidayName(x.h.name); }).join(', ')
     });
   }
 
@@ -2169,6 +2169,54 @@
     $('pl-duration').value = String(p.dur);
   }
 
+  function applyUrlState() {
+    var sp;
+    try { sp = new URLSearchParams(location.search); } catch (e) { return; }
+    function q(k) { return sp.get(k); }
+    function setDate(id, val) { if (val && parseYMD(val)) { $(id).value = val; } }
+    // business days
+    var bm = q('bdmode');
+    if (bm && ['between', 'add', 'dday'].indexOf(bm) !== -1) {
+      var r = qs('input[name="bd-mode"][value="' + bm + '"]');
+      if (r) { r.checked = true; }
+    }
+    var bj = q('bdjuris');
+    if (bj && ['KR', 'US', 'BOTH', 'NONE'].indexOf(bj) !== -1) {
+      var rj = qs('input[name="bd-juris"][value="' + bj + '"]');
+      if (rj) { rj.checked = true; }
+    }
+    setDate('bd-start', q('bdstart'));
+    setDate('bd-end', q('bdend'));
+    setDate('bd-add-start', q('bdaddstart'));
+    setDate('bd-target', q('bdtarget'));
+    setDate('bd-today', q('bdtoday'));
+    var bn = parseInt(q('bdn'), 10);
+    if (isFinite(bn) && bn > 0) { $('bd-n').value = String(bn); }
+    var bdir = q('bddir');
+    if (bdir === 'before' || bdir === 'after') {
+      var rd = qs('input[name="bd-dir"][value="' + bdir + '"]');
+      if (rd) { rd.checked = true; }
+    }
+    if (q('bdincl') === '1') { $('bd-include-start').checked = true; }
+    // date calculator
+    setDate('dc-base', q('dcbase'));
+    var da = parseInt(q('dcamount'), 10);
+    if (isFinite(da) && da >= 0) { $('dc-amount').value = String(da); }
+    var dop = q('dcop');
+    if (dop === 'add' || dop === 'sub') {
+      var ro = qs('input[name="dc-op"][value="' + dop + '"]');
+      if (ro) { ro.checked = true; }
+    }
+    var du = q('dcunit');
+    if (du && ['days', 'weeks', 'months', 'years'].indexOf(du) !== -1) {
+      var ru = qs('input[name="dc-unit"][value="' + du + '"]');
+      if (ru) { ru.checked = true; }
+    }
+    setDate('dc-a', q('dca'));
+    setDate('dc-b', q('dcb'));
+    bdSyncModeBoxes();
+  }
+
   function init() {
     // language: URL ?lang= > localStorage > default en
     var lang = null;
@@ -2200,6 +2248,9 @@
     $('sc-date').value = ymdStr(tzToday);
     $('sc-ref').value = 'seoul';
     $('sc-time').value = '10:00';
+
+    // optional deep-link query parameters for business days & date calculator
+    applyUrlState();
 
     // schedule restore or sample
     var hadSchedule = restoreSchedule();

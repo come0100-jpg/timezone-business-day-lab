@@ -3,12 +3,12 @@
  * the latest deploy; offline visitors still get the cached calculators).
  * External requests (Google Analytics, etc.) pass straight through and are never cached.
  */
-var CACHE_NAME = 'tbd-v1';
+var CACHE_NAME = 'tbd-v2';
 var APP_SHELL = [
   './',
   './index.html',
-  './style.css?v=20261222a',
-  './app.js?v=20261222a',
+  './style.css?v=20261222b',
+  './app.js?v=20261222b',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
