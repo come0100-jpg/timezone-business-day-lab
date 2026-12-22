@@ -578,3 +578,10 @@ html[data-theme="dark"] .lg-night { background: #1e293b; border: 1px solid #4755
   #print-summary { display: block !important; }
   body { background: #fff !important; color: #111 !important; }
 }
+
+/* Dark theme contrast refinements */
+html[data-theme="dark"] .tab-btn.active,
+html[data-theme="dark"] .btn-primary { background: linear-gradient(135deg, #0ea5e9, #0369a1); color: #fff; }
+html[data-theme="dark"] .brand-mark { background: linear-gradient(135deg, #0ea5e9, #075985); }
+html[data-theme="dark"] .seg input:checked + span { background: #0369a1; border-color: #0369a1; color: #fff; }
+html[data-theme="dark"] .time-slider::-webkit-slider-thumb { background: #e0f2fe; border-color: #0284c7; }
