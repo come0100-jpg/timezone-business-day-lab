@@ -1,0 +1,39 @@
+{
+  "name": "Global Timezone & Business Day Lab — Meeting Planner, Business Day & Date Calculator",
+  "short_name": "Timezone & Biz Day Lab",
+  "description": "Compare world clocks across 50 cities with DST, find the best meeting overlap inside 09:00–18:00 business hours, count business days with 2026–2027 Korea and US holidays, calculate date differences and print a schedule summary. Works offline.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "en",
+  "dir": "ltr",
+  "theme_color": "#0369a1",
+  "background_color": "#f4f9ff",
+  "categories": [
+    "productivity",
+    "utilities",
+    "travel"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

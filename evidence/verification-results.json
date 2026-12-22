@@ -1,0 +1,562 @@
+{
+  "timezones": {
+    "winter_seoul_1000": {
+      "tz": "Asia/Seoul",
+      "local": "2026-12-22 10:00",
+      "utc": "2026-12-22 01:00",
+      "offset_min": 540,
+      "dst": false,
+      "has_dst": false
+    },
+    "summer_seoul_0900": {
+      "tz": "Asia/Seoul",
+      "local": "2026-07-15 09:00",
+      "utc": "2026-07-15 00:00",
+      "offset_min": 540,
+      "dst": false,
+      "has_dst": false
+    },
+    "ny_before_dst": {
+      "tz": "America/New_York",
+      "local": "2026-03-07 12:00",
+      "utc": "2026-03-07 17:00",
+      "offset_min": -300,
+      "dst": false,
+      "has_dst": true
+    },
+    "ny_after_dst": {
+      "tz": "America/New_York",
+      "local": "2026-03-09 12:00",
+      "utc": "2026-03-09 16:00",
+      "offset_min": -240,
+      "dst": true,
+      "has_dst": true
+    },
+    "ny_fall_before": {
+      "tz": "America/New_York",
+      "local": "2026-10-31 12:00",
+      "utc": "2026-10-31 16:00",
+      "offset_min": -240,
+      "dst": true,
+      "has_dst": true
+    },
+    "ny_fall_after": {
+      "tz": "America/New_York",
+      "local": "2026-11-02 12:00",
+      "utc": "2026-11-02 17:00",
+      "offset_min": -300,
+      "dst": false,
+      "has_dst": true
+    },
+    "london_before_bst": {
+      "tz": "Europe/London",
+      "local": "2026-03-28 12:00",
+      "utc": "2026-03-28 12:00",
+      "offset_min": 0,
+      "dst": false,
+      "has_dst": true
+    },
+    "london_after_bst": {
+      "tz": "Europe/London",
+      "local": "2026-03-30 12:00",
+      "utc": "2026-03-30 11:00",
+      "offset_min": 60,
+      "dst": true,
+      "has_dst": true
+    },
+    "sydney_jan_dst": {
+      "tz": "Australia/Sydney",
+      "local": "2026-01-15 12:00",
+      "utc": "2026-01-15 01:00",
+      "offset_min": 660,
+      "dst": true,
+      "has_dst": true
+    },
+    "sydney_jul_std": {
+      "tz": "Australia/Sydney",
+      "local": "2026-07-15 12:00",
+      "utc": "2026-07-15 02:00",
+      "offset_min": 600,
+      "dst": false,
+      "has_dst": true
+    },
+    "paris_summer": {
+      "tz": "Europe/Paris",
+      "local": "2026-07-15 12:00",
+      "utc": "2026-07-15 10:00",
+      "offset_min": 120,
+      "dst": true,
+      "has_dst": true
+    },
+    "paris_winter": {
+      "tz": "Europe/Paris",
+      "local": "2026-12-15 12:00",
+      "utc": "2026-12-15 11:00",
+      "offset_min": 60,
+      "dst": false,
+      "has_dst": true
+    },
+    "dubai_no_dst": {
+      "tz": "Asia/Dubai",
+      "local": "2026-07-15 12:00",
+      "utc": "2026-07-15 08:00",
+      "offset_min": 240,
+      "dst": false,
+      "has_dst": false
+    },
+    "mumbai_half_hour": {
+      "tz": "Asia/Kolkata",
+      "local": "2026-12-22 12:00",
+      "utc": "2026-12-22 06:30",
+      "offset_min": 330,
+      "dst": false,
+      "has_dst": false
+    },
+    "cairo_summer": {
+      "tz": "Africa/Cairo",
+      "local": "2026-07-15 12:00",
+      "utc": "2026-07-15 09:00",
+      "offset_min": 180,
+      "dst": true,
+      "has_dst": true
+    },
+    "cairo_winter": {
+      "tz": "Africa/Cairo",
+      "local": "2026-12-15 12:00",
+      "utc": "2026-12-15 10:00",
+      "offset_min": 120,
+      "dst": false,
+      "has_dst": true
+    },
+    "auckland_dec": {
+      "tz": "Pacific/Auckland",
+      "local": "2026-12-22 12:00",
+      "utc": "2026-12-21 23:00",
+      "offset_min": 780,
+      "dst": true,
+      "has_dst": true
+    },
+    "saopaulo_no_dst": {
+      "tz": "America/Sao_Paulo",
+      "local": "2026-12-22 12:00",
+      "utc": "2026-12-22 15:00",
+      "offset_min": -180,
+      "dst": false,
+      "has_dst": false
+    }
+  },
+  "planner": {
+    "winter_2026_12_22_1000": {
+      "utc": "2026-12-22 01:00",
+      "cities": {
+        "seoul": {
+          "local": "2026-12-22 10:00",
+          "offset_min": 540,
+          "fits": true
+        },
+        "tokyo": {
+          "local": "2026-12-22 10:00",
+          "offset_min": 540,
+          "fits": true
+        },
+        "singapore": {
+          "local": "2026-12-22 09:00",
+          "offset_min": 480,
+          "fits": true
+        },
+        "london": {
+          "local": "2026-12-22 01:00",
+          "offset_min": 0,
+          "fits": false
+        },
+        "newyork": {
+          "local": "2026-12-21 20:00",
+          "offset_min": -300,
+          "fits": false
+        }
+      },
+      "fit": [
+        "seoul",
+        "tokyo",
+        "singapore"
+      ]
+    },
+    "winter_best": {
+      "max": 3,
+      "runs": [
+        {
+          "start": "10:00",
+          "last_start": "17:00",
+          "end": "18:00"
+        }
+      ],
+      "counts_0900": 2,
+      "counts_1000": 3,
+      "counts_1700": 3,
+      "counts_1800": 2
+    },
+    "summer_2026_07_15_0900": {
+      "utc": "2026-07-15 00:00",
+      "cities": {
+        "seoul": {
+          "local": "2026-07-15 09:00",
+          "offset_min": 540,
+          "fits": true
+        },
+        "tokyo": {
+          "local": "2026-07-15 09:00",
+          "offset_min": 540,
+          "fits": true
+        },
+        "singapore": {
+          "local": "2026-07-15 08:00",
+          "offset_min": 480,
+          "fits": false
+        },
+        "london": {
+          "local": "2026-07-15 01:00",
+          "offset_min": 60,
+          "fits": false
+        },
+        "newyork": {
+          "local": "2026-07-14 20:00",
+          "offset_min": -240,
+          "fits": false
+        }
+      },
+      "fit": [
+        "seoul",
+        "tokyo"
+      ]
+    },
+    "summer_best": {
+      "max": 4,
+      "runs": [
+        {
+          "start": "17:00",
+          "last_start": "17:00",
+          "end": "18:00"
+        }
+      ],
+      "counts_0900": 2,
+      "counts_1000": 3,
+      "counts_1700": 4,
+      "counts_1800": 2
+    },
+    "weekend_2026_12_26_1000": {
+      "utc": "2026-12-26 01:00",
+      "cities": {
+        "seoul": {
+          "local": "2026-12-26 10:00",
+          "offset_min": 540,
+          "fits": false
+        },
+        "tokyo": {
+          "local": "2026-12-26 10:00",
+          "offset_min": 540,
+          "fits": false
+        },
+        "singapore": {
+          "local": "2026-12-26 09:00",
+          "offset_min": 480,
+          "fits": false
+        },
+        "london": {
+          "local": "2026-12-26 01:00",
+          "offset_min": 0,
+          "fits": false
+        },
+        "newyork": {
+          "local": "2026-12-25 20:00",
+          "offset_min": -300,
+          "fits": false
+        }
+      },
+      "fit": []
+    }
+  },
+  "bizdays": {
+    "between_20261223_20270105_KR": {
+      "total": 14,
+      "weekdays": 10,
+      "weekends": 4,
+      "holidays": 2,
+      "business": 8,
+      "holidays_list": [
+        "2026-12-25",
+        "2027-01-01"
+      ]
+    },
+    "between_20261223_20270105_US": {
+      "total": 14,
+      "weekdays": 10,
+      "weekends": 4,
+      "holidays": 2,
+      "business": 8,
+      "holidays_list": [
+        "2026-12-25",
+        "2027-01-01"
+      ]
+    },
+    "between_20261223_20270105_NONE": {
+      "total": 14,
+      "weekdays": 10,
+      "weekends": 4,
+      "holidays": 0,
+      "business": 10,
+      "holidays_list": []
+    },
+    "between_20260213_20260220_KR": {
+      "total": 8,
+      "weekdays": 6,
+      "weekends": 2,
+      "holidays": 3,
+      "business": 3,
+      "holidays_list": [
+        "2026-02-16",
+        "2026-02-17",
+        "2026-02-18"
+      ]
+    },
+    "add_after_20261223_5_KR": {
+      "result": "2026-12-31",
+      "moved": 8,
+      "weekends": 2,
+      "holidays": 1,
+      "list": [
+        "2026-12-25"
+      ]
+    },
+    "add_before_20270105_5_KR": {
+      "result": "2026-12-28",
+      "moved": 8,
+      "weekends": 2,
+      "holidays": 1,
+      "list": [
+        "2027-01-01"
+      ]
+    },
+    "add_after_20261223_5_incl_KR": {
+      "result": "2026-12-30",
+      "moved": 7,
+      "weekends": 2,
+      "holidays": 1,
+      "list": [
+        "2026-12-25"
+      ]
+    },
+    "add_after_20260701_2_US": {
+      "result": "2026-07-06",
+      "moved": 5,
+      "weekends": 2,
+      "holidays": 1,
+      "list": [
+        "2026-07-03"
+      ]
+    },
+    "add_after_20271124_2_US": {
+      "result": "2027-11-29",
+      "moved": 5,
+      "weekends": 2,
+      "holidays": 1,
+      "list": [
+        "2027-11-25"
+      ]
+    },
+    "add_after_20270205_1_KR": {
+      "result": "2027-02-10",
+      "moved": 5,
+      "weekends": 2,
+      "holidays": 2,
+      "list": [
+        "2027-02-08",
+        "2027-02-09"
+      ]
+    },
+    "dday_20261222_to_20270102": {
+      "diff_days": 11,
+      "label": "D-11",
+      "biz_remaining": 6
+    },
+    "year_2026_KR": {
+      "total": 365,
+      "weekdays": 261,
+      "weekends": 104,
+      "holidays": 16,
+      "business": 245,
+      "holidays_list": [
+        "2026-01-01",
+        "2026-02-16",
+        "2026-02-17",
+        "2026-02-18",
+        "2026-03-02",
+        "2026-05-01",
+        "2026-05-05",
+        "2026-05-25",
+        "2026-06-03",
+        "2026-07-17",
+        "2026-08-17",
+        "2026-09-24",
+        "2026-09-25",
+        "2026-10-05",
+        "2026-10-09",
+        "2026-12-25"
+      ]
+    },
+    "year_2027_KR": {
+      "total": 365,
+      "weekdays": 261,
+      "weekends": 104,
+      "holidays": 15,
+      "business": 246,
+      "holidays_list": [
+        "2027-01-01",
+        "2027-02-08",
+        "2027-02-09",
+        "2027-03-01",
+        "2027-05-03",
+        "2027-05-05",
+        "2027-05-13",
+        "2027-07-19",
+        "2027-08-16",
+        "2027-09-14",
+        "2027-09-15",
+        "2027-09-16",
+        "2027-10-04",
+        "2027-10-11",
+        "2027-12-27"
+      ]
+    },
+    "year_2026_US": {
+      "total": 365,
+      "weekdays": 261,
+      "weekends": 104,
+      "holidays": 11,
+      "business": 250,
+      "holidays_list": [
+        "2026-01-01",
+        "2026-01-19",
+        "2026-02-16",
+        "2026-05-25",
+        "2026-06-19",
+        "2026-07-03",
+        "2026-09-07",
+        "2026-10-12",
+        "2026-11-11",
+        "2026-11-26",
+        "2026-12-25"
+      ]
+    },
+    "year_2027_US": {
+      "total": 365,
+      "weekdays": 261,
+      "weekends": 104,
+      "holidays": 11,
+      "business": 250,
+      "holidays_list": [
+        "2027-01-01",
+        "2027-01-18",
+        "2027-02-15",
+        "2027-05-31",
+        "2027-06-18",
+        "2027-07-05",
+        "2027-09-06",
+        "2027-10-11",
+        "2027-11-11",
+        "2027-11-25",
+        "2027-12-24"
+      ]
+    }
+  },
+  "datecalc": {
+    "add_20261222_30_days": "2027-01-21",
+    "add_20260131_1_month": "2026-02-28",
+    "add_20240229_1_year": "2025-02-28",
+    "sub_20260315_2_months": "2026-01-15",
+    "add_20261222_6_months": "2027-06-22",
+    "add_20261222_100_days": "2027-04-01",
+    "add_20261222_1_year": "2027-12-22",
+    "diff_20261222_20270121": {
+      "signed_days": 30,
+      "abs_days": 30,
+      "weeks": 4,
+      "rem_days": 2,
+      "hours": 720,
+      "minutes": 43200,
+      "calendar": {
+        "years": 0,
+        "months": 0,
+        "days": 30,
+        "whole_months": 0
+      },
+      "earlier": "2026-12-22",
+      "later": "2027-01-21"
+    },
+    "diff_20261222_20270225": {
+      "signed_days": 65,
+      "abs_days": 65,
+      "weeks": 9,
+      "rem_days": 2,
+      "hours": 1560,
+      "minutes": 93600,
+      "calendar": {
+        "years": 0,
+        "months": 2,
+        "days": 3,
+        "whole_months": 2
+      },
+      "earlier": "2026-12-22",
+      "later": "2027-02-25"
+    },
+    "diff_20270225_20261222_rev": {
+      "signed_days": -65,
+      "abs_days": 65,
+      "weeks": 9,
+      "rem_days": 2,
+      "hours": 1560,
+      "minutes": 93600,
+      "calendar": {
+        "years": 0,
+        "months": 2,
+        "days": 3,
+        "whole_months": 2
+      },
+      "earlier": "2026-12-22",
+      "later": "2027-02-25"
+    },
+    "diff_same": {
+      "signed_days": 0,
+      "abs_days": 0,
+      "weeks": 0,
+      "rem_days": 0,
+      "hours": 0,
+      "minutes": 0,
+      "calendar": {
+        "years": 0,
+        "months": 0,
+        "days": 0,
+        "whole_months": 0
+      },
+      "earlier": "2026-12-22",
+      "later": "2026-12-22"
+    }
+  },
+  "holiday_sanity": {
+    "KR_2026": {
+      "holiday_dates": 22,
+      "weekday_holidays": 16
+    },
+    "KR_2027": {
+      "holiday_dates": 24,
+      "weekday_holidays": 15
+    },
+    "US_2026": {
+      "holiday_dates": 11,
+      "weekday_holidays": 11
+    },
+    "US_2027": {
+      "holiday_dates": 11,
+      "weekday_holidays": 11
+    }
+  }
+}

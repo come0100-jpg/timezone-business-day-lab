@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DNGVSZ3SN9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DNGVSZ3SN9');
+  </script>
+  <meta name="google-site-verification" content="7sjiQkniqBEq8O-aoL6-lUir7AMXsJ01keIUMbL_LYg">
+  <title>Global Timezone &amp; Business Day Lab — Meeting Planner, Business Day &amp; Date Calculator</title>
+  <meta name="description" content="Compare world clocks across 50 cities with automatic DST, find the best meeting overlap inside 09:00–18:00 business hours, count business days with 2026–2027 Korea and US holidays, add or subtract days, and print a schedule summary. Everything runs in your browser.">
+  <meta name="robots" content="index,follow">
+  <meta name="keywords" content="time zone converter, world clock, meeting planner, timezone overlap, business day calculator, working days calculator, D-day calculator, date calculator, days between dates, add days to date, Korea holidays 2026 2027, US federal holidays, 세계 시차 계산기, 시차 변환, 회의 시간 계산, 영업일 계산기, 영업일 D-day, 디데이 계산기, 날짜 계산기, 날짜 더하기, 날짜 차이, 한국 공휴일, 미국 공휴일">
+  <link rel="canonical" href="https://come0100-jpg.github.io/timezone-business-day-lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Global Timezone &amp; Business Day Lab">
+  <meta property="og:title" content="Global Timezone &amp; Business Day Lab — Meeting Planner, Business Day &amp; Date Calculator">
+  <meta property="og:description" content="World clock overlap planner with DST, business day &amp; D-Day calculator with KR/US holidays, date add/difference calculator and printable schedule summary.">
+  <meta property="og:url" content="https://come0100-jpg.github.io/timezone-business-day-lab/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0369a1">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23075985'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff'/%3E%3Ccircle cx='32' cy='33' r='17' fill='none' stroke='%23075985' stroke-width='2'/%3E%3Cellipse cx='32' cy='33' rx='8' ry='17' fill='none' stroke='%23075985' stroke-width='2'/%3E%3Cpath d='M15 33h34M19 24h26M19 42h26' stroke='%23075985' stroke-width='2' fill='none'/%3E%3Cpath d='M32 33V21' stroke='%23c2410c' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M32 33l8 4' stroke='%23c2410c' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='33' r='2.6' fill='%23075985'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Timezone &amp; Biz Day Lab">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css?v=20261222a">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Global Timezone & Business Day Lab — Meeting Planner, Business Day & Date Calculator",
+    "url": "https://come0100-jpg.github.io/timezone-business-day-lab/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": ["en", "ko"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "featureList": [
+      "World clock and meeting overlap planner across 50 cities with automatic daylight saving time",
+      "24-hour business-hours overlap map and golden meeting time windows (09:00–18:00 local)",
+      "Business day, working day and D-Day calculator with 2026–2027 South Korea and US public holidays",
+      "Date add/subtract calculator (days, weeks, months, years) and date difference in days, weeks, hours, minutes and calendar span",
+      "Saved meeting, travel and remote-work schedule with copy and print summary; installable offline web app (PWA); English and Korean"
+    ],
+    "description": "Free world time and business day toolkit: compare 50 cities with DST, find the best meeting time across time zones, count business days with Korean and US holidays, calculate date differences and print a schedule summary. All calculations run in your browser.",
+    "publisher": { "@type": "Organization", "name": "Everyday Smart Living", "url": "https://everydaysmartliving-tips.blogspot.com" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="top" aria-label="Global Timezone &amp; Business Day Lab">
+        <span class="brand-mark" aria-hidden="true">🌐</span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand">Global Timezone &amp; Business Day Lab</span>
+          <span class="brand-tag" data-i18n="brandTag">Time zones · Business days · Date math</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+          <span id="lang-label">한국어</span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-label" id="theme-label" data-i18n="themeDark">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="hero-kicker" data-i18n="heroKicker">Global scheduling reference · 2026–2027</p>
+        <h1 class="hero-title" data-i18n="heroTitle">Meet across time zones without the mental math</h1>
+        <p class="hero-sub" data-i18n="heroSub">Compare local times across major cities with automatic daylight saving, see the best overlap inside 09:00–18:00 business hours, count business days and D-Day with Korean and US holidays, add or subtract dates, and put it all into a printable schedule summary.</p>
+        <ul class="hero-chips">
+          <li data-i18n="heroChip1">Timezone overlap planner</li>
+          <li data-i18n="heroChip2">Business days &amp; D-Day</li>
+          <li data-i18n="heroChip3">Date add &amp; difference</li>
+          <li data-i18n="heroChip4">Schedule summary</li>
+        </ul>
+        <p class="hero-notice"><span class="notice-mark" aria-hidden="true">i</span><span data-i18n="heroNotice">Time zone offsets follow your browser's IANA timezone database, so daylight saving changes are applied automatically. Holiday dates follow official 2026–2027 announcements — substitute and temporary holidays can change by government decision, so confirm before booking travel or setting deadlines.</span></p>
+      </div>
+    </section>
+
+    <nav class="tab-nav-wrap" aria-label="Calculator tabs">
+      <div class="container">
+        <div class="tab-nav" role="tablist" aria-label="Choose a calculator">
+          <button class="tab-btn active" type="button" role="tab" id="tab-btn-planner" aria-controls="panel-planner" aria-selected="true" data-tab="planner">
+            <span class="tab-no">01</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabPlanner">Timezone planner</span><span class="tab-sub" data-i18n="tabPlannerSub">World meeting overlap</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-bizdays" aria-controls="panel-bizdays" aria-selected="false" tabindex="-1" data-tab="bizdays">
+            <span class="tab-no">02</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabBizdays">Business days</span><span class="tab-sub" data-i18n="tabBizdaysSub">Holidays · D-Day</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-datecalc" aria-controls="panel-datecalc" aria-selected="false" tabindex="-1" data-tab="datecalc">
+            <span class="tab-no">03</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabDatecalc">Date calculator</span><span class="tab-sub" data-i18n="tabDatecalcSub">Add · subtract · diff</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-schedule" aria-controls="panel-schedule" aria-selected="false" tabindex="-1" data-tab="schedule">
+            <span class="tab-no">04</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabSchedule">Schedule report</span><span class="tab-sub" data-i18n="tabScheduleSub">Save · copy · print</span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===================== 01 PLANNER ===================== -->
+    <section class="tab-panel active" id="panel-planner" data-panel="planner" role="tabpanel" aria-labelledby="tab-btn-planner">
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="plTitle">World clock &amp; meeting overlap planner</h2>
+          <p class="panel-lead" data-i18n="plLead">Pick a reference city, date and time, then add the cities you need to meet. Each city shows its local time, UTC offset and daylight saving status, and the overlap map highlights when everyone — or as many people as possible — is inside 09:00–18:00.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="plInputTitle">Date, time &amp; cities</span></h3>
+            <div class="field-row">
+              <label class="field" for="pl-ref">
+                <span class="field-label" data-i18n="plRefCity">Reference city</span>
+                <select id="pl-ref"></select>
+              </label>
+              <label class="field" for="pl-date">
+                <span class="field-label" data-i18n="plDate">Date (reference city)</span>
+                <input type="date" id="pl-date">
+              </label>
+            </div>
+            <div class="field">
+              <div class="pl-time-head">
+                <span class="field-label" data-i18n="plTime">Time (reference city)</span>
+                <span class="pl-time-big" id="pl-time-label">10:00</span>
+              </div>
+              <input type="range" id="pl-time" min="0" max="95" step="1" value="40" class="time-slider" aria-label="Time of day (15-minute steps)">
+              <div class="time-scale" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+            </div>
+            <div class="field-row field-row-end">
+              <label class="field" for="pl-duration">
+                <span class="field-label" data-i18n="plDuration">Meeting length</span>
+                <select id="pl-duration">
+                  <option value="30" data-i18n="dur30">30 minutes</option>
+                  <option value="45" data-i18n="dur45">45 minutes</option>
+                  <option value="60" data-i18n="dur60" selected>1 hour</option>
+                  <option value="90" data-i18n="dur90">1.5 hours</option>
+                  <option value="120" data-i18n="dur120">2 hours</option>
+                </select>
+              </label>
+              <div class="field">
+                <span class="field-label" aria-hidden="true">&nbsp;</span>
+                <button type="button" class="btn btn-block" id="pl-now" data-i18n="plNowBtn">Use current time</button>
+              </div>
+            </div>
+            <div class="subblock">
+              <p class="subblock-title" data-i18n="plPresetTitle">Quick city sets</p>
+              <div class="preset-row">
+                <button type="button" class="preset-btn pl-preset" data-preset="apac" data-i18n="presetApac">Asia–Pacific</button>
+                <button type="button" class="preset-btn pl-preset" data-preset="europe" data-i18n="presetEurope">Korea–Europe</button>
+                <button type="button" class="preset-btn pl-preset" data-preset="americas" data-i18n="presetAmericas">Korea–Americas</button>
+                <button type="button" class="preset-btn pl-preset" data-preset="global" data-i18n="presetGlobal">Global 6</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label" data-i18n="plSelectedTitle">Selected cities</span>
+              <div class="city-chips" id="pl-selected"></div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="pl-add-city" data-i18n="plAddCity">Add a city</label>
+              <div class="city-add-row">
+                <select id="pl-add-city"></select>
+                <button type="button" class="btn" id="pl-add-btn" data-i18n="addBtn">Add</button>
+              </div>
+            </div>
+            <p class="card-sub" data-i18n="plDstNote">Times are computed from the IANA timezone database built into your browser (Intl.DateTimeFormat), so daylight saving time changes are applied automatically for every date.</p>
+          </div>
+
+          <div class="card result-card">
+            <div class="result-head">
+              <span class="result-badge" data-i18n="plResultBadge">TIMEZONE COMPARE</span>
+              <h3 class="result-title" data-i18n="plResultTitle">Meeting time across cities</h3>
+            </div>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="plBestLabel">Best overlap for this day</span>
+              <span class="result-total-value" id="pl-best-value">3 / 5</span>
+              <span class="result-status" id="pl-best-window">10:00–17:00 (Seoul)</span>
+            </div>
+            <ul class="city-list" id="pl-city-list"></ul>
+            <div class="highlight-box" id="pl-now-box">
+              <div class="highlight-row"><span class="highlight-label" data-i18n="plNowCountLabel">Cities free for this meeting</span><span class="highlight-value" id="pl-fit-count">2 / 5</span></div>
+              <p class="highlight-sub" id="pl-fit-note"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card grid-card">
+          <h3 class="card-title"><span class="step-dot">2</span><span data-i18n="plGridTitle">24-hour overlap map</span></h3>
+          <p class="card-sub" data-i18n="plGridLead">Rows are selected cities and columns are the 24 hours of the reference city's day (15-minute cells). Tap any column to jump the slider to that time.</p>
+          <div class="pl-grid-wrap">
+            <div class="pl-axis" id="pl-axis" aria-hidden="true"></div>
+            <div class="pl-grid" id="pl-grid"></div>
+          </div>
+          <div class="pl-legend">
+            <span><i class="lg lg-ok"></i><span data-i18n="lgBusiness">Business hours (09–18, weekday)</span></span>
+            <span><i class="lg lg-awake"></i><span data-i18n="lgAwake">Awake / off hours (07–09, 18–22)</span></span>
+            <span><i class="lg lg-night"></i><span data-i18n="lgNight">Night (22–07)</span></span>
+            <span><i class="lg lg-weekend"></i><span data-i18n="lgWeekend">Weekend</span></span>
+          </div>
+        </div>
+
+        <div class="card golden-card">
+          <h3 class="card-title"><span class="step-dot">3</span><span data-i18n="plGoldenTitle">Golden time windows</span></h3>
+          <p class="card-sub" data-i18n="plGoldenLead">Start times on this date when the largest number of selected cities can join a meeting that fits completely inside 09:00–18:00 local time on a weekday.</p>
+          <ol class="golden-list" id="pl-golden"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 02 BIZDAYS ===================== -->
+    <section class="tab-panel" id="panel-bizdays" data-panel="bizdays" role="tabpanel" aria-labelledby="tab-btn-bizdays" hidden>
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="bdTitle">Business days, working days &amp; D-Day calculator</h2>
+          <p class="panel-lead" data-i18n="bdLead">Count business days between two dates, add or subtract N business days, or check a D-Day countdown. Weekends and the 2026–2027 public holidays of Korea and the United States are skipped automatically.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="bdInputTitle">Choose a calculation</span></h3>
+            <fieldset class="field">
+              <legend class="field-label" data-i18n="bdModeLabel">Calculation</legend>
+              <div class="seg seg-stack" role="radiogroup" aria-label="Business day calculation mode">
+                <label><input type="radio" name="bd-mode" value="between" checked><span data-i18n="bdModeBetween">Business days between two dates</span></label>
+                <label><input type="radio" name="bd-mode" value="add"><span data-i18n="bdModeAdd">Add or subtract N business days</span></label>
+                <label><input type="radio" name="bd-mode" value="dday"><span data-i18n="bdModeDday">D-Day countdown</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend class="field-label" data-i18n="bdJuriLabel">Holiday calendar</legend>
+              <div class="seg" role="radiogroup" aria-label="Holiday calendar">
+                <label><input type="radio" name="bd-juris" value="KR" checked><span data-i18n="bdJuriKr">South Korea</span></label>
+                <label><input type="radio" name="bd-juris" value="US"><span data-i18n="bdJuriUs">United States</span></label>
+                <label><input type="radio" name="bd-juris" value="BOTH"><span data-i18n="bdJuriBoth">KR + US</span></label>
+                <label><input type="radio" name="bd-juris" value="NONE"><span data-i18n="bdJuriNone">Weekends only</span></label>
+              </div>
+            </fieldset>
+            <div id="bd-between-box" class="subblock">
+              <div class="field-row">
+                <label class="field" for="bd-start"><span class="field-label" data-i18n="bdStartDate">Start date</span><input type="date" id="bd-start"></label>
+                <label class="field" for="bd-end"><span class="field-label" data-i18n="bdEndDate">End date</span><input type="date" id="bd-end"></label>
+              </div>
+              <p class="inline-note" data-i18n="bdBetweenNote">Both the start and end dates are counted when they are business days.</p>
+            </div>
+            <div id="bd-add-box" class="subblock" hidden>
+              <div class="field-row">
+                <label class="field" for="bd-add-start"><span class="field-label" data-i18n="bdStartDate">Start date</span><input type="date" id="bd-add-start"></label>
+                <label class="field" for="bd-n"><span class="field-label" data-i18n="bdNLabel">Business days (N)</span><input type="number" id="bd-n" min="1" max="730" step="1" value="5"></label>
+              </div>
+              <div class="field">
+                <div class="seg" role="radiogroup" aria-label="Direction">
+                  <label><input type="radio" name="bd-dir" value="after" checked><span data-i18n="bdDirAfter">After (+N)</span></label>
+                  <label><input type="radio" name="bd-dir" value="before"><span data-i18n="bdDirBefore">Before (−N)</span></label>
+                </div>
+              </div>
+              <label class="check-row" for="bd-include-start"><input type="checkbox" id="bd-include-start"><span data-i18n="bdIncludeStart">Count the start date if it is a business day</span></label>
+            </div>
+            <div id="bd-dday-box" class="subblock" hidden>
+              <div class="field-row">
+                <label class="field" for="bd-target"><span class="field-label" data-i18n="bdTargetDate">Target date</span><input type="date" id="bd-target"></label>
+                <label class="field" for="bd-today"><span class="field-label" data-i18n="bdTodayDate">Today (base date)</span><input type="date" id="bd-today"></label>
+              </div>
+            </div>
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary" id="bd-calc-btn" data-i18n="bdCalcBtn">Calculate</button>
+              <button type="button" class="btn" id="bd-example" data-i18n="bdExampleBtn">Load example</button>
+            </div>
+            <p class="card-sub" data-i18n="bdNote">Holiday data covers the official 2026–2027 calendars only. Substitute holidays and temporary holidays can change by government decision, so confirm critical deadlines with the official calendar.</p>
+          </div>
+
+          <div class="card result-card">
+            <div class="result-head">
+              <span class="result-badge" data-i18n="bdResultBadge">BUSINESS DAYS</span>
+              <h3 class="result-title" data-i18n="bdResultTitle">Result</h3>
+            </div>
+            <div class="result-total">
+              <span class="result-total-label" id="bd-result-label">Business days</span>
+              <span class="result-total-value" id="bd-result-value">—</span>
+              <span class="result-status" id="bd-result-sub"></span>
+            </div>
+            <div class="metric-grid" id="bd-metrics"></div>
+            <div class="highlight-box" id="bd-detail"></div>
+            <p class="result-note" data-i18n="bdResultNote">Counts assume a Monday–Friday work week. Public holidays that fall on a Saturday or Sunday are already excluded as weekend days. Private companies, schools and other countries may have different holidays.</p>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="calendar-head">
+            <h3 class="card-title"><span class="step-dot">2</span><span data-i18n="bdHolTitle">2026–2027 public holidays</span></h3>
+            <label class="holiday-view-label" for="bd-hol-view"><span data-i18n="bdHolViewLabel">Show calendar</span>
+              <select id="bd-hol-view">
+                <option value="KR-2026" data-i18n="holKr2026">South Korea 2026</option>
+                <option value="KR-2027" data-i18n="holKr2027">South Korea 2027</option>
+                <option value="US-2026" data-i18n="holUs2026">United States 2026</option>
+                <option value="US-2027" data-i18n="holUs2027">United States 2027</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table hol-table" id="bd-hol-table">
+              <thead>
+                <tr>
+                  <th data-i18n="bdHolColDate">Date</th>
+                  <th data-i18n="bdHolColDay">Day</th>
+                  <th data-i18n="bdHolColName">Holiday</th>
+                </tr>
+              </thead>
+              <tbody id="bd-hol-body"></tbody>
+            </table>
+          </div>
+          <p class="card-sub" data-i18n="bdHolSource">Sources: South Korea — 2026 and 2027 monthly calendars (월력요항) by the Korea AeroSpace Administration and the Regulations on Public Holidays of Government Offices (including Labour Day and Constitution Day added in 2026, and the June 3, 2026 local election day). United States — U.S. Office of Personnel Management (OPM) federal holiday schedules with observed dates.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 03 DATECALC ===================== -->
+    <section class="tab-panel" id="panel-datecalc" data-panel="datecalc" role="tabpanel" aria-labelledby="tab-btn-datecalc" hidden>
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="dcTitle">Date calculator: add, subtract &amp; difference</h2>
+          <p class="panel-lead" data-i18n="dcLead">Add or subtract days, weeks, months or years from any date, or measure the time between two dates in days, weeks, hours, minutes and calendar years–months–days.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="dcAddTitle">Add or subtract from a date</span></h3>
+            <div class="field-row">
+              <label class="field" for="dc-base"><span class="field-label" data-i18n="dcBaseDate">Start date</span><input type="date" id="dc-base"></label>
+              <label class="field" for="dc-amount"><span class="field-label" data-i18n="dcAmount">Amount</span><input type="number" id="dc-amount" min="0" max="100000" step="1" value="30"></label>
+            </div>
+            <fieldset class="field">
+              <legend class="field-label" data-i18n="dcOpLabel">Operation</legend>
+              <div class="seg" role="radiogroup" aria-label="Add or subtract">
+                <label><input type="radio" name="dc-op" value="add" checked><span data-i18n="dcAdd">Add (+)</span></label>
+                <label><input type="radio" name="dc-op" value="sub"><span data-i18n="dcSub">Subtract (−)</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend class="field-label" data-i18n="dcUnitLabel">Unit</legend>
+              <div class="seg" role="radiogroup" aria-label="Unit">
+                <label><input type="radio" name="dc-unit" value="days" checked><span data-i18n="unitDays">Days</span></label>
+                <label><input type="radio" name="dc-unit" value="weeks"><span data-i18n="unitWeeks">Weeks</span></label>
+                <label><input type="radio" name="dc-unit" value="months"><span data-i18n="unitMonths">Months</span></label>
+                <label><input type="radio" name="dc-unit" value="years"><span data-i18n="unitYears">Years</span></label>
+              </div>
+            </fieldset>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="dcAddResultLabel">Result date</span>
+              <span class="result-total-value dc-date-value" id="dc-add-value">—</span>
+              <span class="result-status" id="dc-add-sub"></span>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn dc-preset" data-dc="100d" data-i18n="dcPreset100d">+100 days</button>
+              <button type="button" class="preset-btn dc-preset" data-dc="6m" data-i18n="dcPreset6m">+6 months</button>
+              <button type="button" class="preset-btn dc-preset" data-dc="1y" data-i18n="dcPreset1y">+1 year</button>
+            </div>
+            <p class="inline-note" id="dc-add-note"></p>
+            <p class="result-note" data-i18n="dcAddNote">Month and year arithmetic clamps to the last day of the target month (for example Jan 31 + 1 month = Feb 28, or Feb 29 in a leap year).</p>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">2</span><span data-i18n="dcDiffTitle">Difference between two dates</span></h3>
+            <div class="field-row">
+              <label class="field" for="dc-a"><span class="field-label" data-i18n="dcDateA">Date A</span><input type="date" id="dc-a"></label>
+              <label class="field" for="dc-b"><span class="field-label" data-i18n="dcDateB">Date B</span><input type="date" id="dc-b"></label>
+            </div>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="dcDiffLabel">Total days apart</span>
+              <span class="result-total-value" id="dc-diff-value">—</span>
+              <span class="result-status" id="dc-diff-sub"></span>
+            </div>
+            <div class="metric-grid" id="dc-diff-metrics"></div>
+            <div class="highlight-box" id="dc-diff-detail"></div>
+            <p class="result-note" data-i18n="dcDiffNote">Calendar span is anchored at the earlier date: whole years and months are added first, then the remaining days. Hours and minutes assume midnight-to-midnight dates with no clock time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 SCHEDULE ===================== -->
+    <section class="tab-panel" id="panel-schedule" data-panel="schedule" role="tabpanel" aria-labelledby="tab-btn-schedule" hidden>
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="scTitle">Meeting, travel &amp; remote-work schedule summary</h2>
+          <p class="panel-lead" data-i18n="scLead">Save the meetings, trips and remote-work days you are planning, see the local time in every related city, and copy or print a clean schedule summary. Items stay in this browser only.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="scFormTitle">Build a schedule item</span></h3>
+            <label class="field" for="sc-title">
+              <span class="field-label" data-i18n="scItemTitle">Title</span>
+              <input type="text" id="sc-title" maxlength="80" data-i18n-ph="scTitlePh" placeholder="Global team sync">
+            </label>
+            <div class="field-row">
+              <label class="field" for="sc-type">
+                <span class="field-label" data-i18n="scTypeLabel">Type</span>
+                <select id="sc-type">
+                  <option value="meeting" data-i18n="scTypeMeeting">Meeting</option>
+                  <option value="travel" data-i18n="scTypeTravel">Travel</option>
+                  <option value="remote" data-i18n="scTypeRemote">Remote work</option>
+                </select>
+              </label>
+              <label class="field" for="sc-date">
+                <span class="field-label" data-i18n="scDateLabel">Date (reference city)</span>
+                <input type="date" id="sc-date">
+              </label>
+            </div>
+            <div class="field-row field-row-3">
+              <label class="field" for="sc-ref">
+                <span class="field-label" data-i18n="scRefLabel">Reference city</span>
+                <select id="sc-ref"></select>
+              </label>
+              <label class="field" for="sc-time">
+                <span class="field-label" data-i18n="scTimeLabel">Time</span>
+                <input type="time" id="sc-time" value="10:00">
+              </label>
+              <label class="field" for="sc-duration">
+                <span class="field-label" data-i18n="scDurLabel">Minutes</span>
+                <input type="number" id="sc-duration" min="0" max="1440" step="15" value="60">
+              </label>
+            </div>
+            <div class="field">
+              <span class="field-label" data-i18n="scCitiesLabel">Related cities</span>
+              <div class="city-chips" id="sc-cities"></div>
+              <div class="city-add-row">
+                <select id="sc-city-add" aria-label="Add a related city"></select>
+                <button type="button" class="btn" id="sc-city-add-btn" data-i18n="addBtn">Add</button>
+              </div>
+            </div>
+            <label class="field" for="sc-memo">
+              <span class="field-label" data-i18n="scMemoLabel">Note (optional)</span>
+              <textarea id="sc-memo" rows="2" maxlength="300" data-i18n-ph="scMemoPh" placeholder="Agenda, flight number, focus block…"></textarea>
+            </label>
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary" id="sc-add-btn" data-i18n="scAddBtn">Add to schedule</button>
+              <button type="button" class="btn" id="sc-from-planner" data-i18n="scFromPlannerBtn">Use current planner</button>
+              <button type="button" class="btn" id="sc-clear-btn" data-i18n="scClearBtn">Clear form</button>
+              <button type="button" class="btn" id="sc-example-btn" data-i18n="scExampleBtn">Load example</button>
+            </div>
+            <p class="card-sub" data-i18n="scStorageNote">Saved only in this browser (localStorage). Nothing is sent anywhere.</p>
+          </div>
+
+          <div class="card">
+            <div class="summary-head">
+              <h3 class="card-title"><span class="step-dot">2</span><span data-i18n="scListTitle">Saved schedule</span></h3>
+              <span class="summary-date" id="sc-count"></span>
+            </div>
+            <div id="sc-list"></div>
+            <p class="item-empty" id="sc-empty" hidden data-i18n="scEmpty">No schedule items yet. Add one on the left or load the example.</p>
+          </div>
+        </div>
+
+        <div class="card summary-card">
+          <div class="summary-head">
+            <h3 class="card-title"><span class="step-dot">3</span><span data-i18n="scSummaryTitle">Schedule summary</span></h3>
+            <div class="summary-actions">
+              <button type="button" class="btn btn-primary" id="sc-copy" data-i18n="copyBtn">Copy summary</button>
+              <button type="button" class="btn" id="sc-print" data-i18n="printBtn">Print summary</button>
+            </div>
+          </div>
+          <pre class="plan-box" id="sc-summary-text"></pre>
+          <div class="gumroad-card">
+            <div class="gumroad-card-text">
+              <p class="gumroad-card-kicker" data-i18n="gumroadKicker">DIGITAL DOWNLOAD</p>
+              <p class="gumroad-card-title" data-i18n="gumroadTitle">2027 Minimalist Planner &amp; Calendar (printable PDF)</p>
+              <p class="gumroad-card-desc" data-i18n="gumroadDesc">A yearly, monthly and weekly planner set in a clean minimalist style — pair it with this schedule summary to plan travel, remote-work days and deadlines offline.</p>
+            </div>
+            <div class="gumroad-card-actions">
+              <a class="btn btn-primary" href="https://comealive8.gumroad.com/l/2027-minimalist-planner" target="_blank" rel="noopener" data-gumroad="2027-minimalist-planner" data-i18n="gumroadBtn">View on Gumroad ↗</a>
+              <a class="btn" href="https://comealive8.gumroad.com" target="_blank" rel="noopener" data-gumroad="store" data-i18n="gumroadStore">Whole store ↗</a>
+            </div>
+          </div>
+          <p class="summary-disclaimer" data-i18n="scSummaryNote">Times are calculated with your browser's timezone database. Holiday results cover 2026–2027 only. Confirm travel, visa and work-hour rules with official sources before committing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no">FAQ</p>
+          <h2 class="section-title" id="faq-title" data-i18n="faqTitle">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary data-i18n="faq1Q">How does the calculator handle daylight saving time (DST)?</summary>
+            <p data-i18n="faq1A">Every conversion uses your browser's IANA timezone database through Intl.DateTimeFormat, not a fixed UTC offset. So when New York switches between EST (UTC−5) and EDT (UTC−4), or London between GMT and BST, the times and the 09:00–18:00 overlap map change automatically for the date you pick. The “DST” badge shows when the zone is observing daylight saving time on that date.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq2Q">What counts as a business day?</summary>
+            <p data-i18n="faq2A">A business day is Monday to Friday that is not a public holiday in the calendar you select. Saturdays and Sundays are always excluded. Public holidays that fall on a weekend are already weekend days, so they are not subtracted twice. You can also choose “Weekends only” to ignore holidays entirely.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq3Q">Which holidays are included for Korea and the United States?</summary>
+            <p data-i18n="faq3A">For Korea we include the 2026 and 2027 public holidays from the official monthly calendars (월력요항) and the Regulations on Public Holidays of Government Offices — including substitute holidays, Labour Day and Constitution Day (both public holidays from 2026) and the June 3, 2026 local election day. For the United States we include the 11 federal holidays on their OPM observed dates (for example Independence Day observed on Friday July 3, 2026). Substitute or temporary holidays announced later may not be reflected, so check official sources for critical deadlines.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq4Q">How is the “best overlap” time chosen?</summary>
+            <p data-i18n="faq4A">For every 15-minute start time on the selected date we check whether the whole meeting (30 minutes to 2 hours) fits inside 09:00–18:00 local time on a weekday in each city. The best overlap is the start time where the most selected cities are inside those hours. Golden time windows list the longest ranges of start times that achieve that maximum, so you can pick a slot that suits the people who cannot join at the maximum.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq5Q">How do month and year additions work at the end of a month?</summary>
+            <p data-i18n="faq5A">When the day does not exist in the target month, the date is clamped to the last day of that month: January 31 + 1 month = February 28 (February 29 in a leap year), and February 29 + 1 year = February 28. Day and week arithmetic simply adds 24-hour calendar days.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq6Q">Are my cities and schedule saved anywhere?</summary>
+            <p data-i18n="faq6A">No. All calculations run inside your browser and your planner settings and schedule items are stored only in this device's localStorage. Only anonymous page views and button-click statistics are collected by Google Analytics (G-DNGVSZ3SN9) — never the titles, notes or cities you enter.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Affiliate gear -->
+    <section class="gear-section" id="gear">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no" data-i18n="gearNo">GEAR</p>
+          <h2 class="section-title" data-i18n="gearTitle">Travel &amp; desk picks for working across time zones</h2>
+          <p class="section-sub" data-i18n="gearSub">A universal travel adapter, a desk world-time alarm clock, a cable organizer pouch, a laptop stand and packing cubes — picked on AliExpress to pair with this planner.</p>
+        </div>
+        <div class="gear-grid">
+          <a class="gear-card" id="gear-1" data-affiliate="travel-adapter" href="https://s.click.aliexpress.com/e/__PLACEHOLDER1__" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear1Cat">Travel adapter</p>
+            <p class="gear-name" data-i18n="gear1Name">Universal Travel Adapter with USB-C &amp; USB-A Ports</p>
+            <p class="gear-desc" data-i18n="gear1Desc">One adapter for UK, EU, US and AU sockets with fast USB-C charging — handy for remote work trips across time zones.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-2" data-affiliate="world-time-clock" href="https://s.click.aliexpress.com/e/__PLACEHOLDER2__" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear2Cat">Desk clock</p>
+            <p class="gear-name" data-i18n="gear2Name">Digital Alarm Clock with Large LED Display</p>
+            <p class="gear-desc" data-i18n="gear2Desc">A bright, easy-to-read bedside and desk clock that keeps your home time visible while you track calls in other cities.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-3" data-affiliate="cable-pouch" href="https://s.click.aliexpress.com/e/__PLACEHOLDER3__" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear3Cat">Cable pouch</p>
+            <p class="gear-name" data-i18n="gear3Name">Travel Electronics Organizer Bag</p>
+            <p class="gear-desc" data-i18n="gear3Desc">A zippered multi-compartment pouch for chargers, adapters, cables and earbuds so your work kit stays in one place on the road.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-4" data-affiliate="laptop-stand" href="https://s.click.aliexpress.com/e/__PLACEHOLDER4__" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear4Cat">Laptop stand</p>
+            <p class="gear-name" data-i18n="gear4Name">Foldable Aluminum Laptop Stand</p>
+            <p class="gear-desc" data-i18n="gear4Desc">A portable, height-adjustable stand that raises your laptop to eye level for long video calls and remote-work days.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-5" data-affiliate="packing-cubes" href="https://s.click.aliexpress.com/e/__PLACEHOLDER5__" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear5Cat">Packing cubes</p>
+            <p class="gear-name" data-i18n="gear5Name">Compression Packing Cubes Set</p>
+            <p class="gear-desc" data-i18n="gear5Desc">Lightweight zippered packing cubes that keep clothes and work gear organized for multi-city or multi-week trips.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+        </div>
+        <p class="disclosure" data-i18n="disclosure">Disclosure: As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you. 고지: 이 사이트는 알리익스프레스 제휴 프로그램에 참여하고 있으며, 자격 있는 구매가 발생하면 추가 비용 없이 수수료를 받습니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <p class="footer-brand" data-i18n="brand">Global Timezone &amp; Business Day Lab</p>
+        <p class="footer-text"><span data-i18n="footerText1">Global Timezone &amp; Business Day Lab — a free calculator by Everyday Smart Living</span></p>
+        <p class="footer-text footer-text-blog">
+          <a href="https://blog.naver.com/come0100" target="_blank" rel="noopener">네이버 블로그</a> ·
+          <a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a>
+        </p>
+        <p class="footer-text">
+          <a href="./privacy.html" data-i18n="legalPrivacy">Privacy Policy</a> ·
+          <a href="./terms.html" data-i18n="legalTerms">Terms of Use</a> ·
+          <a href="./contact.html" data-i18n="legalContact">Contact</a>
+        </p>
+      </div>
+      <div class="footer-links footer-downloads">
+        <p class="footer-links-title" data-i18n="footerShop">Digital downloads &amp; templates</p>
+        <p class="footer-note-inline" data-i18n="footerShopNote">Printable planners, budget trackers, 4K wallpapers and video loops made by the same studio.</p>
+        <ul>
+          <li><a href="https://comealive8.gumroad.com/l/2027-minimalist-planner" target="_blank" rel="noopener" data-gumroad="2027-minimalist-planner">2027 Minimalist Planner &amp; Calendar</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/2027-budget-expense-tracker-kit" target="_blank" rel="noopener" data-gumroad="2027-budget-expense-tracker-kit">2027 Minimalist Budget &amp; Expense Tracker Kit</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/4k-aesthetic-wallpaper-pack" target="_blank" rel="noopener" data-gumroad="4k-aesthetic-wallpaper-pack">4K Aesthetic Wallpaper Pack (10)</a> <span class="price-tag">$4.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/aesthetic-video-loops-pack" target="_blank" rel="noopener" data-gumroad="aesthetic-vertical-video-loops-pack">Vertical Video Loops Pack (9:16)</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/race-pace-band-training-log" target="_blank" rel="noopener" data-gumroad="race-pace-band-training-log">Race Pace Band &amp; Training Log (PDF)</a> <span class="price-tag">$5.99</span></li>
+          <li><a class="store-link" href="https://comealive8.gumroad.com" target="_blank" rel="noopener" data-gumroad="store"><span data-i18n="browseStore">Browse the whole store</span> <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <p class="footer-links-title" data-i18n="footerAlso">Also from Everyday Smart Living</p>
+        <ul>
+          <li><a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a></li>
+          <li><a href="https://come0100-jpg.github.io/everyday-smart-tools/" target="_blank" rel="noopener">Everyday Smart Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/creator-text-tools/" target="_blank" rel="noopener">Creator Text Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/quick-file-converter/" target="_blank" rel="noopener">Quick File Converter</a></li>
+          <li><a href="https://come0100-jpg.github.io/marathon-pace-lab/" target="_blank" rel="noopener">Marathon Pace &amp; Ability Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/qr-share-kit/" target="_blank" rel="noopener">QR &amp; Share Kit</a></li>
+          <li><a href="https://come0100-jpg.github.io/global-size-unit-converter/" target="_blank" rel="noopener">Global Size &amp; Unit Converter</a></li>
+          <li><a href="https://come0100-jpg.github.io/runlog-shoe-mileage/" target="_blank" rel="noopener">RunLog: Shoe Mileage Tracker</a></li>
+          <li><a href="https://come0100-jpg.github.io/global-trip-cost-planner/" target="_blank" rel="noopener">Global Trip Cost &amp; Spot Planner</a></li>
+          <li><a href="https://come0100-jpg.github.io/kr-benefit-calculator/" target="_blank" rel="noopener">KR Benefit &amp; Allowance Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/pay-loan-lab/" target="_blank" rel="noopener">Pay &amp; Loan Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/calorie-fasting-lab/" target="_blank" rel="noopener">Daily Calorie, Fasting &amp; Hydration Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/subscription-audit-lab/" target="_blank" rel="noopener">Subscription &amp; Recurring Cost Audit Lab</a></li>
+        </ul>
+      </div>
+      <p class="footer-note" data-i18n="footerNote">All calculations run inside your browser and the values you enter are never sent anywhere. Store links go to Gumroad and product links are AliExpress affiliate links; your inputs are not shared with them. Only anonymous page-view and interaction statistics are collected by Google Analytics (G-DNGVSZ3SN9). Time zone results and holiday counts are general scheduling references only.</p>
+    </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">© <span id="year">2026</span> Everyday Smart Living</p>
+      <p class="footer-copy" data-i18n="footerTagline">Find the overlap, count the days, share the plan.</p>
+    </div>
+  </footer>
+
+  <div id="print-summary" aria-hidden="true"></div>
+
+  <noscript>
+    <p style="text-align:center;padding:1rem;">Global Timezone &amp; Business Day Lab needs JavaScript to calculate. Nothing you enter is sent anywhere.</p>
+  </noscript>
+
+  <script src="app.js?v=20261222a"></script>
+</body>
+</html>
